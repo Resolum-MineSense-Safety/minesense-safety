@@ -2,7 +2,7 @@
 # Supervision Dashboard image (section 3.1): the Vite build is served as static files by nginx.
 #   docker build -t minesense/supervision-dashboard src/frontend
 
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 
 # Install dependencies first so the npm layer stays cached while only the code changes.
@@ -18,7 +18,7 @@ RUN npm run build
 # Alpine's own nginx package instead of nginx-unprivileged: Alpine 3.24 already ships nginx 1.30.7,
 # which fixes six CRITICAL/HIGH CVEs (mail, HTTP/2, resolver, TLS) still present in the newest
 # nginx-unprivileged image (1.30.6). Same contract as before: UID/GID 101, port 8080, writes only /tmp.
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 LABEL org.opencontainers.image.source="https://github.com/Resolum-MineSense-Safety/minesense-safety" \
       org.opencontainers.image.title="supervision-dashboard" \
